@@ -13,7 +13,7 @@ class TitleScreen:
     def handle_event(self, event):
         if self.start_button.is_clicked(event):
     # Start new game!
-            print("start")
+            return "START"
 
         elif self.options_button.is_clicked(event):
             print("options")
@@ -23,7 +23,10 @@ class TitleScreen:
     # Quit game!
                  
 
+    def update(self):
+        pass
 
+    
     def draw(self, screen):
         screen.fill((20, 20, 30))
         self.start_button.draw(screen)

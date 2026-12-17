@@ -1,22 +1,31 @@
 import pygame
+from ui.button import Button
+
 
 class TitleScreen:
     def __init__(self):
         self.button_font = pygame.font.Font(None, 60)
 
-        self.start_text = self.button_font.render("Start Game", True, ( 255, 255, 255))
-        self.start_rect = self.start_text.get_rect(center=(960,500))
+        self.start_button = Button("Start Game", self.button_font, (960, 500))
+        self.options_button = Button("Options", self.button_font, (960, 600))
+        self.quit_button = Button("Quit", self.button_font, (960, 700))
 
     def handle_event(self, event):
-        if event.type == pygame.MOUSEBUTTONDOWN and event.button ==1:
-            if self.start_rect.collidepoint(event.pos):
-                print("Start game clicked")
+        if self.start_button.is_clicked(event):
+    # Start new game!
+            print("start")
+
+        elif self.options_button.is_clicked(event):
+            print("options")
+    # Open options!
+        elif self.quit_button.is_clicked(event):
+            pygame.event.post(pygame.event.Event(pygame.QUIT))
+    # Quit game!
+                 
+
 
     def draw(self, screen):
         screen.fill((20, 20, 30))
-
-        mouse_pos = pygame.mouse.get_pos()
-        if self.start_rect.collidepoint(mouse_pos):
-            pygame.draw.rect(screen, (70, 70, 100), self.start_rect.inflate(20, 10))
-
-        screen.blit(self.start_text, self.start_rect)
+        self.start_button.draw(screen)
+        self.options_button.draw(screen)
+        self.quit_button.draw(screen)

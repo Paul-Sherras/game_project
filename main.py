@@ -1,6 +1,8 @@
 import pygame
 from states.main_menu import TitleScreen
 
+
+
 pygame.init()
 screen = pygame.display.set_mode((1920, 1080))
 pygame.display.set_caption("RPG Game")

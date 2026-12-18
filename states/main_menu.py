@@ -23,7 +23,7 @@ class TitleScreen:
     # Quit game!
                  
 
-    def update(self):
+    def update(self, dt):
         pass
 
     
